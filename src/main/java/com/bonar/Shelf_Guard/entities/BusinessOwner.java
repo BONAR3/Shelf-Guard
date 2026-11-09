@@ -19,7 +19,7 @@ import java.util.Set;
 @DiscriminatorValue("OWNER")
 public class BusinessOwner extends Users {
 
-    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "owner_id", fetch = FetchType.LAZY)
     private Set<Business> businesses = new HashSet<>();
 
     @CreationTimestamp
@@ -27,6 +27,6 @@ public class BusinessOwner extends Users {
     private Instant createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_a")
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 }
