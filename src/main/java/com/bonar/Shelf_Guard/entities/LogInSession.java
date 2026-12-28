@@ -21,8 +21,8 @@ import java.util.UUID;
 public class LogInSession {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @Column(name = "active_session_id")
     private String activeSessionId;

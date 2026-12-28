@@ -7,7 +7,8 @@ import com.bonar.Shelf_Guard.entities.BusinessOwner;
 import com.bonar.Shelf_Guard.entities.Staff;
 import com.bonar.Shelf_Guard.entities.Users;
 import com.bonar.Shelf_Guard.enums.AccountStatus;
-import com.bonar.Shelf_Guard.enums.AccountType;
+import com.bonar.Shelf_Guard.enums.UserType;
+import com.bonar.Shelf_Guard.exceptions.UserNotFoundException;
 import com.bonar.Shelf_Guard.exceptions.ConflictException;
 import com.bonar.Shelf_Guard.repository.UserRepository;
 import com.bonar.Shelf_Guard.service.LogInSessionService;
@@ -15,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -52,7 +54,7 @@ public class AuthService {
         owner.setFullName(request.fullName());
         owner.setEmail(request.email());
         owner.setPassword(passwordEncoder.encode(request.password()));
-        owner.setAccountType(AccountType.OWNER);
+        owner.setUserType(UserType.OWNER);
         owner.setStatus(AccountStatus.ACTIVE);
         userRepository.save(owner);
 
@@ -71,12 +73,18 @@ public class AuthService {
                 .accountId(account.getId())
                 .email(account.getEmail())
                 .fullName(account.getFullName())
-                .accountType(account.getAccountType().name())
+                .accountType(account.getUserType().name())
                 .role(role)
                 .build();
     }
 
-    public void logout(UUID accountId) {
-        loginSessionService.invalidateSession(accountId);
+    public String logout() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof UsersAuthDetails authDetails))
+            throw new UserNotFoundException("unauthenticated");
+
+        Users user = authDetails.users();
+        loginSessionService.invalidateSession(user.getId());
+        return "Logout successful";
     }
 }

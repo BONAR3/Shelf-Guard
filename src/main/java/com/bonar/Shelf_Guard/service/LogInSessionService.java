@@ -1,6 +1,7 @@
 package com.bonar.Shelf_Guard.service;
 
 import com.bonar.Shelf_Guard.entities.LogInSession;
+import com.bonar.Shelf_Guard.entities.Users;
 import com.bonar.Shelf_Guard.repository.LogInSessionRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 import java.util.UUID;
 
 @EnableScheduling
@@ -53,7 +55,8 @@ public class LogInSessionService {
 
     @Transactional
     public void invalidateSession(UUID accountId) {
-        sessionRepository.deleteByAccountId(accountId);
+        Optional <LogInSession> session = sessionRepository.findByAccountId(accountId);
+        sessionRepository.deleteById(accountId);
     }
 
     @Scheduled(fixedRate = 300000) // runs every 5 minutes

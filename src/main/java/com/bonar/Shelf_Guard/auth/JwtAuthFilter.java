@@ -80,7 +80,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             rejectRequest(response, "Invalid token");
         } catch (JwtException ex) {
             logger.error("Unexpected error while authenticating request", ex);
-            errorResponseWriter.write(response, HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong");
+            errorResponseWriter.write(response, HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Something went wrong");
             return;
         }
 

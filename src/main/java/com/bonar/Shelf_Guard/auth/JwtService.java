@@ -32,7 +32,7 @@ public class JwtService {
     public String generateAccessToken(Users users, String sessionId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("accountId", users.getId());
-        claims.put("accountType", users.getAccountType().name());
+        claims.put("accountType", users.getUserType().name());
         claims.put("sessionId", sessionId);
 
         if (users instanceof Staff staff) {

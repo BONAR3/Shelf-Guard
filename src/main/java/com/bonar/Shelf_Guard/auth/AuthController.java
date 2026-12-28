@@ -5,6 +5,8 @@ import com.bonar.Shelf_Guard.dto.request.NewOwnerRequest;
 import com.bonar.Shelf_Guard.dto.response.ApiResponse;
 import com.bonar.Shelf_Guard.dto.response.LoginResponse;
 import com.bonar.Shelf_Guard.service.serviceInterface.BusinessOwnerService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -29,9 +31,10 @@ public class AuthController {
         return ApiResponse.created("Account created", authService.register(request));
     }
 
+    @Operation(security = @SecurityRequirement(name = "bearerAuth"))
     @PostMapping("/logout")
-    public ApiResponse<Void> logout(@AuthenticationPrincipal UsersAuthDetails principal) {
-        authService.logout(principal.users().getId());
-        return ApiResponse.ok("Logged out", null);
+    public ApiResponse<Void> logout() {
+        String response = authService.logout();
+        return ApiResponse.ok(response, null);
     }
 }

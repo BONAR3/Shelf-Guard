@@ -10,8 +10,6 @@ import java.util.UUID;
 
 @Repository
 public interface LogInSessionRepo extends JpaRepository<LogInSession, UUID> {
-
     Optional<LogInSession> findByAccountId(UUID accountId);
-    void deleteByAccountId(UUID accountId);
     void deleteByExpiresAtBefore(Instant cutoff);
 }

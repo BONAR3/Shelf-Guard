@@ -1,7 +1,7 @@
 package com.bonar.Shelf_Guard.entities;
 
 import com.bonar.Shelf_Guard.enums.AccountStatus;
-import com.bonar.Shelf_Guard.enums.AccountType;
+import com.bonar.Shelf_Guard.enums.UserType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.*;
@@ -35,7 +35,7 @@ public abstract class Users {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_type", nullable = false)
-    private AccountType accountType;
+    private UserType userType;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)

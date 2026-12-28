@@ -13,7 +13,7 @@ public record UsersAuthDetails(Users users) implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        String roleName = "ROLE_" + users.getAccountType().name();
+        String roleName = "ROLE_" + users.getUserType().name();
         return List.of(new SimpleGrantedAuthority(roleName));
     }
 
