@@ -76,8 +76,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         } catch (ExpiredJwtException ex) {
             rejectRequest(response, "Token expired");
+            return;
         } catch (UsernameNotFoundException ex) {
             rejectRequest(response, "Invalid token");
+            return;
         } catch (JwtException ex) {
             logger.error("Unexpected error while authenticating request", ex);
             errorResponseWriter.write(response, HttpStatus.INTERNAL_SERVER_ERROR,
