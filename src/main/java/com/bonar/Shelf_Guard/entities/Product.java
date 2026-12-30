@@ -33,11 +33,10 @@ public class Product {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal costPrice; // what the business pays to acquire it
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal basePrice; // default sell price — outlets override via OutletProductPrice only when needed
-
     @Column(nullable = false)
     private boolean active = true; // soft-disable a discontinued product instead of deleting it
+
+    private int stockQuantity; // useful for inventory tracking
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
