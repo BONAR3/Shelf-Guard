@@ -55,8 +55,9 @@ public class LogInSessionService {
 
     @Transactional
     public void invalidateSession(UUID accountId) {
-        Optional <LogInSession> session = sessionRepository.findByAccountId(accountId);
-        sessionRepository.deleteById(accountId);
+        LogInSession session = sessionRepository.findByAccountId(accountId)
+                .orElseThrow(() -> new RuntimeException("Error occurred."));
+        sessionRepository.delete(session);
     }
 
     @Scheduled(fixedRate = 300000) // runs every 5 minutes
