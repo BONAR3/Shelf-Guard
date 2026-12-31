@@ -12,6 +12,7 @@ import com.bonar.Shelf_Guard.exceptions.UserNotFoundException;
 import com.bonar.Shelf_Guard.exceptions.ConflictException;
 import com.bonar.Shelf_Guard.repository.UserRepository;
 import com.bonar.Shelf_Guard.service.LogInSessionService;
+import com.bonar.Shelf_Guard.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -32,6 +33,7 @@ public class AuthService {
     private final LogInSessionService loginSessionService;
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
+    private final SecurityUtil securityUtil;
 
     @Transactional
     public LoginResponse login(LoginRequest request) {
@@ -79,11 +81,7 @@ public class AuthService {
     }
 
     public String logout() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !(auth.getPrincipal() instanceof UsersAuthDetails authDetails))
-            throw new UserNotFoundException("unauthenticated");
-
-        Users user = authDetails.users();
+        Users user = securityUtil.getCurrentUserEntity();
         loginSessionService.invalidateSession(user.getId());
         return "Logout successful";
     }

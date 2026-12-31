@@ -5,6 +5,8 @@ import com.bonar.Shelf_Guard.dto.request.NewBusinessRequest;
 import com.bonar.Shelf_Guard.dto.response.ApiResponse;
 import com.bonar.Shelf_Guard.dto.response.BusinessResponse;
 import com.bonar.Shelf_Guard.service.implementation.BusinessServiceImpl;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,7 +23,8 @@ public class BusinessController {
     private final BusinessServiceImpl businessService;
 
     @PostMapping
-    @PreAuthorize("hasROle ('OWNER')")
+//    @PreAuthorize("hasROle ('OWNER')")
+    @Operation(security = @SecurityRequirement(name = "bearerAuth"))
     public ApiResponse<BusinessResponse> createBusiness(@Valid @RequestBody NewBusinessRequest request,
                                                         @AuthenticationPrincipal UsersAuthDetails principal){
         return ApiResponse.created("Business Created",
